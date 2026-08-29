@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Quiz JavaScript sur le développement web et l'héritage.">
+	<title>JavaScript Quiz</title>
+
+
+	 <link rel="icon" type="image/svg" sizes="32x32" href="./design/icon-star.svg">
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<main class="app-shell">
+		<!-- La classe hidden permet de changer d'ecran sans recharger la page. -->
+		<section class="screen intro-screen" id="intro-screen" aria-labelledby="intro-title">
+			<div class="intro-content">
+				<h1 id="intro-title">JavaScript Quiz</h1>
+				<p class="intro-copy">Évaluez vos connaissances en JavaScript en répondant aux questions que nous avons spécialement sélectionnées pour vous.<br>C’est fun et c’est gratuit.</p>
+				<form class="start-form" id="start-form" novalidate>
+					<label for="name">Nom</label>
+					<input id="name" name="name" type="text" autocomplete="name" required>
+					<small class="error-message" id="name-error"></small>
+					<label for="email">Email</label>
+					<input id="email" name="email" type="email" autocomplete="email" required>
+					<small class="error-message" id="email-error"></small>
+					<button class="button button-start" type="submit">Commencer</button>
+				</form>
+			</div>
+		</section>
+
+		<section class="screen quiz-screen hidden" id="quiz-screen" aria-labelledby="question-title">
+			<div class="quiz-content">
+				<p class="question-text" id="question-title"></p>
+				<div class="progress-meta"><span id="question-number">Question 1/15</span><span><span id="time-left">30</span></span></div>
+				<div class="progress-track" aria-hidden="true"><div class="progress-value" id="progress-value"></div></div>
+				<form class="answers" id="answers-form"></form>
+				<div class="quiz-actions">
+					<button class="button button-quit" id="quit-button" type="button">Quitter</button>
+					<button class="button button-next" id="next-button" type="submit" form="answers-form">Suivant</button>
+				</div>
+			</div>
+		</section>
+
+		<section class="screen result-screen hidden" id="result-screen" aria-labelledby="result-name">
+			<div class="result-content">
+				<h2 id="result-name"></h2>
+				<p id="result-email"></p>
+				<div class="result-symbol" id="result-symbol" aria-hidden="true"></div>
+				<p class="score" id="score"></p>
+				<section class="feedback" aria-labelledby="feedback-title">
+					<h3 id="feedback-title">Correction du quiz</h3>
+					<div class="feedback-list" id="feedback-list"></div>
+				</section>
+				<button class="button button-home" id="home-button" type="button">Accueil</button>
+			</div>
+		</section>
+	</main>
+	<script src="script.js"></script>
+</body>
+</html>

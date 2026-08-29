@@ -1,0 +1,118 @@
+:root {
+	--mint: #83dfc2;
+	--aqua: #8adbe0;
+	--ink: #505050;
+	--green: #008f43;
+	--green-soft: #8ecdb0;
+	--orange: #f58a00;
+	--blue: #0d86d5;
+	--red: #ff3e43;
+	--line: #e3e3e3;
+}
+
+/* Les variables centralisent les couleurs pour garder les trois ecrans coherents. */
+* { box-sizing: border-box; }
+
+body {
+	
+
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+	padding: 20px;
+	color: var(--ink);
+	font-family:  "Nunito Sans", sans-serif;
+	background: linear-gradient(135deg, #7ee8b0 0%, #9be3eb 100%);
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+
+.app-shell { width: 100%; min-width: 0; min-height: calc(100vh - 40px); display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+/* Chaque ecran occupe la hauteur disponible et reste centre sur grand format. */
+.screen {    background-color: #ffffff;
+    padding: 35px 30px;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 440px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; }
+.intro-screen { display: grid; place-items: center; }
+.intro-content { width: 100%; }
+h1, h2 { margin: 0; font-weight: 700; }
+h1 { margin-bottom: 20px; text-align: center; font-size: 24px; font-weight: 500; }
+.intro-copy { margin: 0 0 30px; max-width: 430px; text-align: center; line-height: 1.5; font-size: 13px; }
+.start-form { display: flex; flex-direction: column; }
+label { margin-bottom: 6px; font-size: 13px; }
+input { width: 100%; height: auto; padding: 10px 12px; border: 1px solid #ff7b7b; border-radius: 3px; outline: none; color: var(--ink); font-size: 14px; }
+input:focus { border-color: var(--green); box-shadow: 0 0 0 2px #bcebd4; }
+input.invalid { background: #fff8f8; }
+.start-form label:nth-of-type(2) { margin-top: 0; }
+.error-message { display: block; min-height: 1rem; padding-top: 4px; color: #ff5555; font-size: 10px; }
+.button { border: 0; color: #fff; font-weight: 700; box-shadow: 0 3px 4px #0003; transition: transform .15s, filter .15s; }
+.button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.button:focus-visible { outline: 3px solid #202020; outline-offset: 2px; }
+.button-start { align-self: stretch; width: 100%; height: auto; margin-top: 10px; padding: 12px; background: #008a44; border-radius: 3px; font-size: 14px; }
+
+/* La grille des reponses et la media query rendent le questionnaire confortable sur mobile. */
+.quiz-screen { padding: 40px 35px; }
+.quiz-content { min-width: 80%; max-width: 513px; min-width: 0; margin: 0 auto; }
+.question-text { min-height: 2.7rem; margin: 0 0 1rem; text-align: center; font-size: 1.05rem; }
+.progress-meta { display: flex; justify-content: space-between; margin-bottom: .45rem; font-size: .72rem; }
+.progress-track { height: .45rem; overflow: hidden; border-radius: 99px; background: #ddd; }
+.progress-value { height: 100%; border-radius: inherit; background: var(--green); }
+.answers { display: grid; min-width: 0; gap: .8rem; margin-top: 1.7rem; }
+.answer { position: relative; display: flex; align-items: center; min-width: 0; min-height: 2.75rem; border: 1px solid var(--line); padding: .55rem 1rem; cursor: pointer; }
+.answer:hover, .answer:has(input:focus-visible) { border-color: var(--green-soft); }
+.answer.selected { border-color: var(--green); }
+.answer input { width: 1rem; height: 1rem; margin: 0 .85rem 0 0; accent-color: var(--green); }
+.answer span { font-size: .95rem; }
+.quiz-actions { display: flex; justify-content: space-between; gap: 1.4rem; margin-top: 1.6rem; }
+.quiz-actions .button { width: 9.6rem; height: 3.35rem; }
+.button-quit { background: var(--orange); }
+.button-next { background: var(--green-soft); }
+.button-next.ready { background: var(--green); }
+
+.result-screen { display: grid; place-items: center; }
+.result-content { width: 100%; padding: 0; text-align: center; min-height: 400px; }
+.result-content h2 { font-size: 2rem; }
+.result-content p { margin: 1.2rem 0; }
+.result-symbol { display: grid; place-items: center; width: 7rem; height: 7rem; margin: 2.15rem auto 1.65rem; border: .55rem solid var(--green); border-radius: 50%; color: var(--green); font-size: 4rem; font-weight: 600; line-height: 1; }
+.result-symbol.success::before { content: "✓"; }
+.result-symbol.failure { border-color: var(--red); color: var(--red); }
+.result-symbol.failure::before { content: "×"; }
+.score { font-weight: 800; }
+.button-home { width: 10rem; height: 3.35rem; margin-top: .3rem; background: var(--blue); }
+
+/* Le corrigé reste lisible : chaque ligne explique la réponse choisie et celle attendue. */
+.feedback { margin: 2rem auto 1.6rem; max-width: 513px; text-align: left; }
+.feedback h3 { margin: 0 0 .8rem; font-size: 1rem; text-align: center; }
+.feedback-list { display: grid; gap: .55rem; max-height: 360px; overflow-y: auto; padding-right: .35rem; }
+.feedback-item { border-left: 4px solid var(--red); padding: .65rem .75rem; background: #fff5f5; font-size: .72rem; line-height: 1.4; }
+.feedback-item.correct { border-color: var(--green); background: #f1fff8; }
+.feedback-item strong, .feedback-item span { display: block; }
+.feedback-item strong { margin-bottom: .25rem; font-size: .75rem; }
+.feedback-item .expected { color: var(--green); }
+.feedback-item .given { color: var(--red); }
+.feedback-item.correct .given { color: var(--green); }
+
+@media (max-width: 600px) {
+	/* Sur petit ecran, la marge de 16px laisse le degrade visible autour de la carte. */
+	body { padding: 16px; }
+
+	.app-shell { min-height: calc(100svh - 32px); }
+	.screen { width: min(440px, 100%); }
+	.intro-content { width: 100%; }
+	.quiz-screen { padding: 32px 24px; }
+	.quiz-content { max-width: 100%; }
+	.answers { gap: .75rem; margin-top: 1.3rem; }
+	.quiz-actions .button { flex: 1; }
+	.result-content { padding: 0; }
+	.feedback { margin-top: 1.5rem; }
+	.feedback-list { max-height: none; overflow: visible; }
+}
